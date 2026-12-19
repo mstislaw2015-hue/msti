@@ -1,5 +1,6 @@
 package com.msti.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.msti.Msti;
 import com.msti.module.Category;
 import com.msti.module.Module;
@@ -9,7 +10,8 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class ClickGui extends Screen {
-    private static final int W = 130, H = 20, GAP = 4;
+    private static final int W = 150, H = 20, GAP = 4;
+    private Module hovered;
 
     public ClickGui() { super(Component.literal("Msti")); }
 
@@ -25,8 +27,14 @@ public class ClickGui extends Screen {
         g.fill(x + w - 1, y, x + w, y + h, border);
     }
 
+    private static String text(Module m) {
+        if (m.bind < 0) return m.label();
+        return m.label() + " [" + InputConstants.getKey(m.bind, 0).getDisplayName().getString() + "]";
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
+        hovered = null;
         Category[] cats = Category.values();
         for (int i = 0; i < cats.length; i++) {
             int x = colX(i), y = 20;
@@ -35,8 +43,9 @@ public class ClickGui extends Screen {
             y += H + GAP;
             for (Module m : Msti.MODULES.in(cats[i])) {
                 boolean hover = mx >= x && mx < x + W && my >= y && my < y + H;
+                if (hover) hovered = m;
                 glass(g, x, y, W, H, m.isEnabled(), hover);
-                g.drawCenteredString(font, m.label(), x + W / 2, y + 6, m.isEnabled() ? 0xFFFFFF : 0xBBBBBB);
+                g.drawCenteredString(font, text(m), x + W / 2, y + 6, m.isEnabled() ? 0xFFFFFF : 0xBBBBBB);
                 y += H + GAP;
             }
         }
@@ -64,6 +73,11 @@ public class ClickGui extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) { onClose(); return true; }
+        if (key != GLFW.GLFW_KEY_ESCAPE && hovered != null) {
+            boolean clear = key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE;
+            hovered.bind = clear ? -1 : key;
+            return true;
+        }
         return super.keyPressed(key, scan, mods);
     }
 
