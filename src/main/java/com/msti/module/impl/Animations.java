@@ -11,7 +11,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class Animations extends Module {
-    private static final String[] MODES = {"Chop", "Spin", "Low", "Slash", "Stab", "Smash", "Whip", "Wave", "Orbit"};
+    private static final String[] MODES = {"Chop", "Spin", "Slash", "Stab", "Smash", "Whip", "Orbit", "Backhand", "Arc"};
     private int mode = 0;
 
     public Animations() { super("Animations", Category.VISUAL); }
@@ -47,24 +47,20 @@ public class Animations extends Module {
             case 1 -> {
                 if (p > 0) ps.mulPose(Axis.ZP.rotationDegrees(p * 360f));
             }
-            case 2 -> {
-                ps.translate(0.0, -0.2, 0.0);
-                ps.mulPose(Axis.XP.rotationDegrees(-15f));
-            }
-            case 3 -> { // diagonal slash across the screen
+            case 2 -> { // diagonal slash across the screen
                 if (p > 0) {
                     ps.translate(-s * 0.35, s * 0.1, -s * 0.1);
                     ps.mulPose(Axis.YP.rotationDegrees(s * 55f));
                     ps.mulPose(Axis.ZP.rotationDegrees(-s * 70f));
                 }
             }
-            case 4 -> { // thrust forward
+            case 3 -> { // thrust forward
                 if (p > 0) {
                     ps.translate(0.0, 0.0, -s * 0.7);
                     ps.mulPose(Axis.XP.rotationDegrees(-s * 15f));
                 }
             }
-            case 5 -> { // overhead smash
+            case 4 -> { // overhead smash
                 if (p > 0) {
                     float up = Mth.sin(Math.min(p, 0.4f) / 0.4f * (float) Math.PI / 2f);
                     float down = p > 0.4f ? Mth.sin((p - 0.4f) / 0.6f * (float) Math.PI / 2f) : 0f;
@@ -73,21 +69,31 @@ public class Animations extends Module {
                     ps.mulPose(Axis.XP.rotationDegrees(a));
                 }
             }
-            case 6 -> { // quick whip with a wobble
+            case 5 -> { // quick whip with a wobble
                 if (p > 0) {
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.sin(p * (float) Math.PI * 3f) * 35f));
                     ps.translate(0.0, -s * 0.15, 0.0);
                 }
             }
-            case 7 -> { // sword rests low and waves on a hit
-                ps.translate(0.0, -0.15, 0.0);
-                if (p > 0) ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(p * (float) Math.PI * 2f) * 40f));
-            }
-            default -> { // orbit around the screen centre
+            case 6 -> { // circle around the screen centre
                 if (p > 0) {
                     float a = p * (float) Math.PI * 2f;
                     ps.translate(Mth.sin(a) * 0.25, (1f - Mth.cos(a)) * 0.15, 0.0);
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.sin(a) * 30f));
+                }
+            }
+            case 7 -> { // backhand, right to left
+                if (p > 0) {
+                    ps.translate(s * 0.3, s * 0.05, -s * 0.1);
+                    ps.mulPose(Axis.YP.rotationDegrees(-s * 55f));
+                    ps.mulPose(Axis.ZP.rotationDegrees(s * 60f));
+                }
+            }
+            default -> { // wide arc up and over
+                if (p > 0) {
+                    ps.translate(0.0, s * 0.2, -s * 0.25);
+                    ps.mulPose(Axis.XP.rotationDegrees(-s * 85f));
+                    ps.mulPose(Axis.ZP.rotationDegrees(s * 20f));
                 }
             }
         }
