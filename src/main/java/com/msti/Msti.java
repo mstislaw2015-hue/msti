@@ -1,6 +1,7 @@
 package com.msti;
 
 import com.msti.gui.ClickGui;
+import com.msti.module.Module;
 import com.msti.module.ModuleManager;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -19,8 +20,13 @@ public class Msti {
         @SubscribeEvent
         public static void onKey(InputEvent.Key e) {
             Minecraft mc = Minecraft.getInstance();
-            if (e.getAction() == GLFW.GLFW_PRESS && mc.screen == null) {
-                if (e.getKey() == GLFW.GLFW_KEY_RIGHT_SHIFT) mc.setScreen(new ClickGui());
+            if (e.getAction() != GLFW.GLFW_PRESS || mc.screen != null) return;
+            if (e.getKey() == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+                mc.setScreen(new ClickGui());
+                return;
+            }
+            for (Module m : MODULES.all) {
+                if (m.bind == e.getKey()) m.click();
             }
         }
 
