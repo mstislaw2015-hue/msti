@@ -1,5 +1,7 @@
 package com.msti.module;
 
+import com.msti.module.impl.AccountModule;
+import com.msti.module.impl.TriggerBot;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +9,8 @@ public class ModuleManager {
     public final List<Module> all = new ArrayList<>();
 
     public ModuleManager() {
-        // сюда в следующих частях добавим TriggerBot, Arrows и остальное
+        all.add(new TriggerBot());
+        all.add(new AccountModule());
     }
 
     public List<Module> in(Category c) {
