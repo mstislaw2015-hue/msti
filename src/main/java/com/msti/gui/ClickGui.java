@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class ClickGui extends Screen {
-    private static final int W = 110, H = 20, GAP = 4;
+    private static final int W = 130, H = 20, GAP = 4;
 
     public ClickGui() { super(Component.literal("Msti")); }
 
@@ -36,7 +36,7 @@ public class ClickGui extends Screen {
             for (Module m : Msti.MODULES.in(cats[i])) {
                 boolean hover = mx >= x && mx < x + W && my >= y && my < y + H;
                 glass(g, x, y, W, H, m.isEnabled(), hover);
-                g.drawCenteredString(font, m.name, x + W / 2, y + 6, m.isEnabled() ? 0xFFFFFF : 0xBBBBBB);
+                g.drawCenteredString(font, m.label(), x + W / 2, y + 6, m.isEnabled() ? 0xFFFFFF : 0xBBBBBB);
                 y += H + GAP;
             }
         }
@@ -49,8 +49,10 @@ public class ClickGui extends Screen {
         for (int i = 0; i < cats.length; i++) {
             int x = colX(i), y = 20 + H + GAP;
             for (Module m : Msti.MODULES.in(cats[i])) {
-                if (mx >= x && mx < x + W && my >= y && my < y + H && button == 0) {
-                    m.click();
+                if (mx >= x && mx < x + W && my >= y && my < y + H) {
+                    if (button == 0) m.click();
+                    else if (button == 1) m.rightClick();
+                    else if (button == 2) m.middleClick();
                     return true;
                 }
                 y += H + GAP;
