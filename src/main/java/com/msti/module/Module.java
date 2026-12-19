@@ -4,6 +4,7 @@ public abstract class Module {
     public final String name;
     public final Category category;
     private boolean enabled;
+    public int bind = -1;
 
     protected Module(String name, Category category) {
         this.name = name;
