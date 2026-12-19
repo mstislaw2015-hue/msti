@@ -50,7 +50,7 @@ public class ClickGui extends Screen {
             int x = colX(i), y = 20 + H + GAP;
             for (Module m : Msti.MODULES.in(cats[i])) {
                 if (mx >= x && mx < x + W && my >= y && my < y + H && button == 0) {
-                    m.toggle();
+                    m.click();
                     return true;
                 }
                 y += H + GAP;
