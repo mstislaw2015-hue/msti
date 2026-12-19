@@ -17,6 +17,8 @@ public abstract class Module {
         if (enabled) onEnable(); else onDisable();
     }
 
+    public void click() { toggle(); }
+
     protected void onEnable() {}
     protected void onDisable() {}
     public void onTick() {}
