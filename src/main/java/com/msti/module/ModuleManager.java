@@ -5,6 +5,7 @@ import com.msti.module.impl.Animations;
 import com.msti.module.impl.Arrows;
 import com.msti.module.impl.CustomWorld;
 import com.msti.module.impl.Fly;
+import com.msti.module.impl.Stretch;
 import com.msti.module.impl.TriggerBot;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ public class ModuleManager {
         all.add(new Arrows());
         all.add(new CustomWorld());
         all.add(new Animations());
+        all.add(new Stretch());
         all.add(new AccountModule());
     }
 
