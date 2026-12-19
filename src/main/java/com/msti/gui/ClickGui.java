@@ -6,6 +6,7 @@ import com.msti.module.Module;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
 
 public class ClickGui extends Screen {
     private static final int W = 110, H = 20, GAP = 4;
@@ -56,6 +57,12 @@ public class ClickGui extends Screen {
             }
         }
         return super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) { onClose(); return true; }
+        return super.keyPressed(key, scan, mods);
     }
 
     @Override
