@@ -18,6 +18,9 @@ public abstract class Module {
     }
 
     public void click() { toggle(); }
+    public void rightClick() {}
+    public void middleClick() {}
+    public String label() { return name; }
 
     protected void onEnable() {}
     protected void onDisable() {}
